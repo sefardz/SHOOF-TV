@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Cairo', system-ui, sans-serif;
+    --font-body: 'Tajawal', 'Cairo', system-ui, sans-serif;
+    --font-arabic-display: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    --font-arabic-body: 'Tajawal', 'Cairo', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    /* Refined Moroccan Zellige Dark Cinema Palette */
+    --color-canvas: #09090C;
+    --color-surface: #111318;
+    --color-surface-elevated: #171A21;
+    --color-border: rgba(224, 159, 62, 0.12);
+    --color-border-neutral: rgba(255, 255, 255, 0.08);
+    --color-text: #F4F4F5;
+    --color-text-muted: #A1A6B0;
+    --color-accent: #E09F3E; /* Warm brass lantern amber */
+    --color-accent-hover: #EDB154;
+    --color-accent-ink: #09090C;
+    --color-zellige-teal: #2A9D8F; /* Subtle Fez zellige teal */
+  }
+
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    font-family: var(--font-arabic-body);
+    scroll-behavior: smooth;
+  }
+
+  html[dir='rtl'] {
+    font-family: var(--font-arabic-body);
+  }
+
+  html[dir='ltr'] {
+    font-family: 'Outfit', 'Cairo', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] h4,
+  html[dir='rtl'] .font-display {
+    font-family: var(--font-arabic-display);
+  }
+
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Ultra-subtle Moroccan Zellige geometric background lattice */
+.zellige-surface {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(42, 157, 143, 0.055), transparent 36%),
+    radial-gradient(circle at 88% 4%, rgba(224, 159, 62, 0.065), transparent 34%);
+}
+
+/* Subtle diamond-star hairline divider inspired by Moroccan tile borders */
+.zellige-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(224, 159, 62, 0.24) 22%,
+    rgba(42, 157, 143, 0.28) 50%,
+    rgba(224, 159, 62, 0.24) 78%,
+    transparent
+  );
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(224, 159, 62, 0.25) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(224, 159, 62, 0.25);
+  border-radius: 3px;
+}
+
+@keyframes shoof-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+.skeleton-block {
+  background-color: #171A21;
+  animation: shoof-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+    opacity: 0.6;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

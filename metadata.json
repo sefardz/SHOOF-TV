@@ -1,0 +1,6 @@
+{
+  "name": "SHOOF LIVE",
+  "description": "Multilingual movie and TV series streaming CMS inspired by Fliqs with Node.js and PHP 8.2 editions, multi-database adapters, admin dashboard, and 10-step installer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

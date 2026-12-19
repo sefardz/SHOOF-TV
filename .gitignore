@@ -1,0 +1,14 @@
+node_modules
+dist
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/runtime-db.json
+data/runtime-db.enc.json
+data/.instance-key
+data/.install.lock
+data/install-journal.json
+data/backups/*.json
+.env
+.env.local
+*.log
